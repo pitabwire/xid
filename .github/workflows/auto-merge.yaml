@@ -1,0 +1,19 @@
+name: Auto-Merge Labeled PRs
+on:
+  schedule:
+    # Offset from :00 (busiest for scheduled runs).
+    - cron: "9,29,49 * * * *"
+  workflow_dispatch: {}
+  pull_request:
+    types: [labeled]
+jobs:
+  auto-merge:
+    # Dependabot adds several labels at once; only the auto-merge label matters.
+    if: github.event_name != 'pull_request' || github.event.label.name == 'auto-merge'
+    permissions:
+      actions: read
+      checks: read
+      contents: write
+      pull-requests: write
+      statuses: read
+    uses: antinvestor/common/.github/workflows/auto-merge-labeled.yml@main
